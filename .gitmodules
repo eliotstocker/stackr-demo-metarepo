@@ -13,3 +13,6 @@
 [submodule "Python Thing"]
 	path = Python Thing
 	url = https://github.com/eliotstocker/stackr-demo-python-thing.git
+[submodule "Auth Service"]
+	path = Auth Service
+	url = https://github.com/eliotstocker/stackr-demo-auth-service.git

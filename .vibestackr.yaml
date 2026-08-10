@@ -1,0 +1,37 @@
+name: Vibestackr Demo Stack
+
+services:
+  - name: auth
+    config: ./Auth Service
+
+  - name: java-backend
+    command: ./gradlew run
+    cwd: ./Java Backend
+    type: java
+    note: http://localhost:8080
+
+  - name: go-service
+    command: go run main.go
+    cwd: ./Go Service
+    type: go
+    note: http://localhost:8081
+    dependsOn:
+      - auth/server
+      - java-backend
+
+  - name: main-frontend
+    command: npm run dev
+    cwd: ./Main Frontend
+    type: node
+    note: http://localhost:5173
+
+  - name: admin-frontend
+    command: npm run dev
+    cwd: ./Admin Frontend
+    type: node
+    note: http://localhost:5174
+
+shortcuts:
+  - key: c
+    label: test auth & cross-service connectivity
+    command: curl -s http://localhost:4000/health
